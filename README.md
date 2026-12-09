@@ -1,6 +1,6 @@
 # WebP Studio
 
-A free, private, bilingual browser-based static WebP converter. No backend, CDN, analytics or uploads.
+A free, private, bilingual browser-based static WebP converter. No backend, analytics or image uploads. Persian typography uses Google Fonts (Vazirmatn); if unavailable, the app falls back to local fonts. Image conversion remains available offline.
 
 ## GitHub Pages
 1. Create a public repository (e.g. `webp-studio`).
