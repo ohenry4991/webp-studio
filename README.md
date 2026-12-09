@@ -1,32 +1,49 @@
 # WebP Studio
 
-A free, private, bilingual browser-based static WebP converter. No backend, analytics or image uploads. Persian typography uses Google Fonts (Vazirmatn); if unavailable, the app falls back to local fonts. Image conversion remains available offline.
+**English** | [فارسی](README.fa.md)
 
-## GitHub Pages
-1. Create a public repository (e.g. `webp-studio`).
-2. Upload all files from this directory to the repository root.
-3. In Settings → Pages, choose Deploy from a branch, `main`, `/ (root)`, then Save.
-4. Open the published URL. After the first successful visit, the service worker caches the app for offline use. Install via your browser's install menu if supported.
+A free, private, bilingual image converter and optimizer that runs in your browser.
 
-## Local development
-Run `python -m http.server 8000` in this directory and open `http://localhost:8000`. Opening index.html directly is not supported because ES modules and service workers require HTTP(S).
+[Launch WebP Studio](https://ohenry4991.github.io/webp-studio/) · [Releases](https://github.com/ohenry4991/webp-studio/releases) · [MIT License](LICENSE)
 
 ## Features
-Batch conversion, quality and approximate maximum file size, fit/center crop/padding/stretch, transparent or colored backgrounds, filename prefix/suffix/numbering, per-image settings, comparison, ZIP export, presets, Persian/English, dark mode and offline PWA.
+
+- Batch conversion to static WebP, drag and drop, individual downloads and ZIP export.
+- Adjustable quality, target file size, custom dimensions and longest-side presets from 64 to 4096 px.
+- Fit, center crop, padding and stretch; optional upscaling prevention.
+- Transparent or colored output backgrounds; logo background removal (white, black or custom color), tolerance, soft edges and optional edge-connected removal.
+- Filename prefix, suffix and numbering; per-image settings, comparison and compression statistics.
+- Saved preferences and presets, Persian/English, Vazirmatn Persian typography, light/dark mode and offline PWA support.
+
+## Usage
+
+1. Open the online app and select or drop images.
+2. Choose quality, dimensions and other options.
+3. Convert all or individual images; compare and download the results.
+
+### Removing a logo background
+
+Choose a removal color under Logo background removal, set the output background to Transparent, then convert. Start with tolerance 20 and soft edge range 15; adjust as needed. Keep edge-connected removal enabled to protect enclosed areas of the same color, or disable it to remove enclosed background regions too. The custom color picker selects the target color. Compare the result on the checkerboard preview.
+
+## Privacy and offline use
+
+Image processing is local; no image uploads, account, backend or analytics. Persian typography requests Vazirmatn from Google Fonts when available and otherwise uses fallback fonts. After a successful online visit, the service worker caches app assets for offline use. Install through your browser if supported.
+
+## Deployment and development
+
+Upload the project files to the repository root, then select Settings → Pages → Deploy from a branch → main → / (root). For local development, run `python -m http.server 8000` and visit `http://localhost:8000`. ES modules require HTTP(S); opening the HTML file directly is not supported.
 
 ## Limitations
-- Uses native Canvas WebP encoding (lossy); not libwebp/WASM. Animated inputs produce static images. HEIC/TIFF and other formats depend on browser decoding.
-- Target size is attempted by adjusting quality without reducing dimensions. If unattainable, the smallest attempted output is shown with a warning.
-- Canvas output is limited to 40 million pixels and 16383 px per side for memory safety. Large batches may exhaust browser memory. ZIP32 has a 4 GB limit.
-- Crop is centered, not manually repositionable. Inner margin is relative to canvas, not detected visual bounds. No-upscale can reduce requested output dimensions for non-fit modes.
-- Images are decoded sequentially on the main thread; no Web Worker yet. Image metadata is not preserved.
-- Update cache version in sw.js when deploying changed assets.
 
-## راهنمای فارسی
-تمام فایل‌ها را در ریشه مخزن عمومی گیت‌هاب بارگذاری کنید. در Settings → Pages، شاخه main و پوشه root را انتخاب کنید. تصاویر را وارد کنید، تنظیمات را انتخاب و تبدیل کنید. فایل‌ها روی دستگاه پردازش می‌شوند. پس از اولین بارگذاری موفق، استفاده آفلاین نیز ممکن است. حجم هدف تضمینی نیست؛ در صورت عدم دستیابی هشدار نمایش داده می‌شود. تصاویر متحرک به خروجی ثابت تبدیل می‌شوند.
+- Uses native Canvas WebP encoding, not advanced lossless encoding; animated images become static and decoding depends on browser support.
+- Color-based removal is intended for solid logo backgrounds, not AI segmentation. Similar foreground colors and gradients may be affected; soft edges are approximate.
+- Target file size is best effort via quality adjustment, with a warning when unattainable.
+- Output is limited to 40 million pixels and 16383 px per side. Large batches or removal jobs may exhaust memory; ZIP32 has a 4 GB limit.
+- Center crop only; inner padding is relative to the canvas. No-upscale may reduce requested dimensions. Metadata is not preserved.
+- Processing is sequential on the main thread. Update the service worker cache version when deploying changes.
 
-MIT License — see LICENSE.
+## v1.1.0
 
-## v1.0.2
-- Maximum longest-side limit (256–2560 px), preserving output aspect ratio.
-- Original and output dimensions displayed after conversion.
+Added color-based logo background removal and separate bilingual documentation. Includes earlier longest-side presets and original/output dimensions.
+
+Released under the [MIT License](LICENSE).
