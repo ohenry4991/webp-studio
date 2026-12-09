@@ -26,3 +26,7 @@ Batch conversion, quality and approximate maximum file size, fit/center crop/pad
 تمام فایل‌ها را در ریشه مخزن عمومی گیت‌هاب بارگذاری کنید. در Settings → Pages، شاخه main و پوشه root را انتخاب کنید. تصاویر را وارد کنید، تنظیمات را انتخاب و تبدیل کنید. فایل‌ها روی دستگاه پردازش می‌شوند. پس از اولین بارگذاری موفق، استفاده آفلاین نیز ممکن است. حجم هدف تضمینی نیست؛ در صورت عدم دستیابی هشدار نمایش داده می‌شود. تصاویر متحرک به خروجی ثابت تبدیل می‌شوند.
 
 MIT License — see LICENSE.
+
+## v1.0.2
+- Maximum longest-side limit (256–2560 px), preserving output aspect ratio.
+- Original and output dimensions displayed after conversion.
