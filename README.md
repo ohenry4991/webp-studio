@@ -29,9 +29,9 @@ Choose a removal color under Logo background removal, set the output background 
 
 Image processing is local; no image uploads, account, backend or analytics. Persian typography requests Vazirmatn from Google Fonts when available and otherwise uses fallback fonts. After a successful online visit, the service worker caches app assets for offline use. Install through your browser if supported.
 
-## Deployment and development
+## Running locally (optional)
 
-Upload the project files to the repository root, then select Settings → Pages → Deploy from a branch → main → / (root). For local development, run `python -m http.server 8000` and visit `http://localhost:8000`. ES modules require HTTP(S); opening the HTML file directly is not supported.
+To run the tool locally, download the source files, open a terminal in the project folder, run `python -m http.server 8000` and visit `http://localhost:8000`. ES modules require HTTP(S); opening the HTML file directly is not supported.
 
 ## Limitations
 
@@ -40,14 +40,16 @@ Upload the project files to the repository root, then select Settings → Pages 
 - Target file size is best effort via quality adjustment, with a warning when unattainable.
 - Output is limited to 40 million pixels and 16383 px per side. Large batches or removal jobs may exhaust memory; ZIP32 has a 4 GB limit.
 - Center crop only; inner padding is relative to the canvas. No-upscale may reduce requested dimensions. Metadata is not preserved.
-- Processing is sequential on the main thread. Update the service worker cache version when deploying changes.
+- Large batches are processed sequentially and may take some time.
 
-## v1.1.0
+## Latest release
 
-Added color-based logo background removal and separate bilingual documentation. Includes earlier longest-side presets and original/output dimensions.
+Version 1.1.1 introduces dedicated English and Persian pages, improved documentation and expanded help. Existing conversion features are unchanged. See [all releases](https://github.com/ohenry4991/webp-studio/releases) for details.
 
-Released under the [MIT License](LICENSE).
+## Feedback and contributions
 
-## v1.1.1
+Report bugs or suggest improvements through [GitHub Issues](https://github.com/ohenry4991/webp-studio/issues). Pull requests are welcome.
 
-SEO and discoverability: localized landing URLs, canonical and hreflang links, descriptive metadata, structured data, sitemap and indexable help.
+## License
+
+Free and open-source under the [MIT License](LICENSE).
